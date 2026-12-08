@@ -114,3 +114,15 @@
 .project-info h3.fieldcut-title {
   letter-spacing: -.025em;
 }
+
+
+/* Decorative square on INDEX 001: replace by uploading /images/index-tile.jpg.
+   The original checker pattern remains as a fallback until the image exists. */
+.floating-tile {
+  background-image:
+    url("images/index-tile.jpg"),
+    repeating-conic-gradient(#e8e4de 0% 25%, #141212 0% 50%);
+  background-position: center, 50% 50%;
+  background-size: cover, 24px 24px;
+  background-repeat: no-repeat, repeat;
+}
