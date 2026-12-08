@@ -102,3 +102,15 @@
   font: 8px var(--mono);
   letter-spacing: .16em;
 }
+
+
+/* FIELD CUT typography refinement */
+.project-visual[data-project="field-cut"] .fieldcut-wordmark .moai {
+  letter-spacing: .015em;
+}
+.project-visual[data-project="field-cut"] .fieldcut-wordmark .studio {
+  letter-spacing: .015em;
+}
+.project-info h3.fieldcut-title {
+  letter-spacing: -.025em;
+}
