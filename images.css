@@ -141,9 +141,33 @@
   background-repeat: no-repeat;
 }
 
-.project-visual[data-project="nodes"]::before,
+.project-visual[data-project="nodes"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(6, 6, 6, 0.34);
+  opacity: 1;
+}
+
 .project-visual[data-project="nodes"]::after {
-  content: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.32) 50%,
+      rgba(0, 0, 0, 0.14) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.46) 0%,
+      rgba(0, 0, 0, 0.08) 72%,
+      rgba(0, 0, 0, 0.12) 100%
+    );
 }
 
 .nodes-wordmark {
@@ -153,7 +177,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  text-shadow: 0 5px 24px #000;
+  text-shadow: 0 2px 7px rgba(0,0,0,.95), 0 8px 26px rgba(0,0,0,.9);
 }
 
 .nodes-name {
