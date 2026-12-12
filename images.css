@@ -9,6 +9,7 @@
   --jvr-hero-image: url("images/hero.jpg");
   --jvr-project-image: url("images/moai.jpg");
   --jvr-fieldcut-image: url("images/field-cut.jpg");
+  --jvr-nodes-image: url("images/nodes.jpg");
   --jvr-topbar-image: url("images/topbar.jpg");
   --jvr-ticker-image: url("images/ticker.jpg");
 }
@@ -125,4 +126,78 @@
   background-position: center, 50% 50%;
   background-size: cover, 24px 24px;
   background-repeat: no-repeat, repeat;
+}
+
+
+/* NODES project cover.
+   Upload /images/nodes.jpg to replace the designed fallback background.
+   The image is intentionally optional while the project is in development. */
+.project-visual[data-project="nodes"] {
+  background-image:
+    var(--jvr-nodes-image),
+    radial-gradient(circle at 72% 26%, #433044 0%, #21171f 42%, #111010 82%);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}
+
+.project-visual[data-project="nodes"]::before {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 8, 8, 0.16),
+    rgba(8, 8, 8, 0.72)
+  );
+  opacity: 1;
+}
+
+.project-visual[data-project="nodes"]::after {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 8, 8, 0.58),
+    transparent 78%
+  );
+}
+
+.nodes-wordmark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-shadow: 0 5px 24px #000;
+}
+
+.nodes-name {
+  display: block;
+  color: #f3eee7;
+  font-size: clamp(54px, 7.6vw, 91px);
+  font-weight: 900;
+  line-height: .82;
+  letter-spacing: -.105em;
+}
+
+.nodes-by {
+  display: block;
+  margin-top: 10px;
+  color: var(--sakura);
+  font: italic 400 clamp(25px, 3.1vw, 36px)/1.1 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.nodes-wordmark small {
+  display: block;
+  margin-top: 15px;
+  color: rgba(255,255,255,.82);
+  font: 8px var(--mono);
+  letter-spacing: .16em;
+}
+
+.nodes-sigil {
+  width: 48px;
+  height: 48px;
+}
+
+.project-info h3.nodes-title {
+  letter-spacing: -.045em;
 }
