@@ -28,7 +28,7 @@ Existing image names:
 
 Upload the Nodes project cover using this exact path and filename:
 
-- `images/nodes.jpg`
+- `images/nodes-image.jpg`
 
 Recommended image:
 - landscape 16:9 composition;
