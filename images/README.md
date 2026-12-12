@@ -18,5 +18,23 @@ The homepage already points to this filename. Once the image is committed, it wi
 Existing image names:
 - `hero.jpg` — homepage hero;
 - `moai.jpg` — MOAI Studio 21 project card;
+- `field-cut.jpg` — FIELD CUT project card;
+- `nodes.jpg` — Nodes project card (optional; dark branded fallback is shown until uploaded);
 - `topbar.jpg` — top navigation background;
 - `ticker.jpg` — ticker strip.
+
+
+## Nodes project cover
+
+Upload the Nodes project cover using this exact path and filename:
+
+- `images/nodes.jpg`
+
+Recommended image:
+- landscape 16:9 composition;
+- 1600 × 900 px or larger;
+- JPG;
+- ideally below 500 KB;
+- keep the main subject near the center because the card crops the edges on mobile.
+
+The homepage already points to this optional filename. Until the image is uploaded, a dark plum-toned gradient and the Nodes wordmark remain visible. No HTML edits are needed when the image is added.
