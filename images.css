@@ -9,7 +9,7 @@
   --jvr-hero-image: url("images/hero.jpg");
   --jvr-project-image: url("images/moai.jpg");
   --jvr-fieldcut-image: url("images/field-cut.jpg");
-  --jvr-nodes-image: url("images/nodes.jpg");
+  --jvr-nodes-image: url("images/nodes-image.jpg");
   --jvr-topbar-image: url("images/topbar.jpg");
   --jvr-ticker-image: url("images/ticker.jpg");
 }
@@ -174,16 +174,10 @@
   font-size: clamp(54px, 7.6vw, 91px);
   font-weight: 900;
   line-height: .82;
-  letter-spacing: -.105em;
+  letter-spacing: .015em;
 }
 
-.nodes-by {
-  display: block;
-  margin-top: 10px;
-  color: var(--sakura);
-  font: italic 400 clamp(25px, 3.1vw, 36px)/1.1 var(--serif);
-  letter-spacing: -.055em;
-}
+
 
 .nodes-wordmark small {
   display: block;
@@ -200,4 +194,12 @@
 
 .project-info h3.nodes-title {
   letter-spacing: -.045em;
+}
+
+
+/* Separate list for projects that are not publicly available yet. */
+.development-head {
+  margin-top: 54px;
+  padding-top: 32px;
+  border-top: 1px solid #302a27;
 }
