@@ -130,8 +130,8 @@
 
 
 /* NODES project cover.
-   Upload /images/nodes.jpg to replace the designed fallback background.
-   The image is intentionally optional while the project is in development. */
+   Upload the original photo as /images/nodes-image.jpg.
+   The JPG itself is kept unchanged; the wordmark is a separate HTML layer. */
 .project-visual[data-project="nodes"] {
   background-image:
     var(--jvr-nodes-image),
@@ -141,21 +141,9 @@
   background-repeat: no-repeat;
 }
 
-.project-visual[data-project="nodes"]::before {
-  background: linear-gradient(
-    135deg,
-    rgba(8, 8, 8, 0.16),
-    rgba(8, 8, 8, 0.72)
-  );
-  opacity: 1;
-}
-
+.project-visual[data-project="nodes"]::before,
 .project-visual[data-project="nodes"]::after {
-  background: linear-gradient(
-    0deg,
-    rgba(8, 8, 8, 0.58),
-    transparent 78%
-  );
+  content: none;
 }
 
 .nodes-wordmark {
