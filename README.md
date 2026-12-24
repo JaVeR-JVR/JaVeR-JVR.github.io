@@ -64,3 +64,14 @@ The URLs will follow this pattern (replace `YOUR-GITHUB-USERNAME` with your GitH
 JaVeR Studio is an independent project and is not affiliated with, sponsored by, or endorsed by Discord Inc. Discord and its logos are trademarks of their respective owners.
 
 The documentation in this repository describes the intended configuration. Keep it consistent with the actual software and services you use. The legal pages are practical project documents, not legal advice.
+
+
+# Hidden Roof Workshop
+
+The editable HIDDEN ROOF reconstruction workspace is hosted at:
+
+**https://javer-jvr.github.io/hidden-roof/**
+
+The public web app is a clean-room editor implementation. The original game client, assets, and authorization record remain in the separate private repository and are not published here.
+
+See [the workshop README](hidden-roof/README.md) for current features, controls, file formats, limitations, and roadmap.
