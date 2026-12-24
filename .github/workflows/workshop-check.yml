@@ -1,0 +1,58 @@
+name: HIDDEN ROOF workshop checks
+
+on:
+  push:
+    paths:
+      - "hidden-roof/**"
+      - ".github/workflows/workshop-check.yml"
+  pull_request:
+    paths:
+      - "hidden-roof/**"
+      - ".github/workflows/workshop-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check workshop module syntax
+        run: node --check hidden-roof/app.js
+      - name: Check JSON examples and import map
+        run: |
+          python - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class ImportMapParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_importmap = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "script" and attrs.get("type") == "importmap":
+                      self.in_importmap = True
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.in_importmap = False
+              def handle_data(self, data):
+                  if self.in_importmap:
+                      self.parts.append(data)
+
+          page = Path("hidden-roof/index.html").read_text(encoding="utf-8")
+          parser = ImportMapParser()
+          parser.feed(page)
+          mapping = json.loads("".join(parser.parts))
+          assert "three" in mapping["imports"]
+          assert "three/addons/" in mapping["imports"]
+          assert 'id="placeAtCenterBtn"' in page
+          print("Import map and primary editor controls: OK")
+          PY
