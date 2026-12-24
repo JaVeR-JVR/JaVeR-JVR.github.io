@@ -87,6 +87,7 @@ const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const tempPoint = new THREE.Vector3();
 let pointerDown = null;
 let toastTimer = null;
+let selectionHelper = null;
 
 function toast(message) {
   toastEl.textContent = message;
@@ -225,6 +226,21 @@ function updateSpawnMarker() {
 }
 function selectObject(id) {
   selected = id == null ? null : project.objects.find((item) => item.id === id) ?? null;
+  if (selectionHelper) {
+    scene.remove(selectionHelper);
+    selectionHelper.geometry.dispose();
+    selectionHelper = null;
+  }
+  if (selected) {
+    const group = objectGroups.get(selected.id);
+    if (group) {
+      selectionHelper = new THREE.BoxHelper(group, 0xe2b77f);
+      selectionHelper.material.depthTest = false;
+      selectionHelper.material.transparent = true;
+      selectionHelper.material.opacity = 0.95;
+      scene.add(selectionHelper);
+    }
+  }
   updateInspector();
   refreshOutline();
 }
@@ -315,6 +331,7 @@ function changeSelected(key, value) {
   if (key === "variant") selected.variant = value;
   if (key === "finish") selected.finish = value;
   rebuildObject(selected);
+  selectObject(selected.id);
   updateInspector();
   refreshOutline();
   markDirty();
@@ -558,6 +575,7 @@ function resize() {
 function animate() {
   requestAnimationFrame(animate);
   controls.update();
+  if (selectionHelper) selectionHelper.update();
   renderer.render(scene, camera);
 }
 function addStarterScene() {
@@ -612,6 +630,13 @@ $("fileInput").addEventListener("change", (event) => importFile(event.target.fil
 $("exportBtn").addEventListener("click", exportMap);
 $("downloadProjectBtn").addEventListener("click", exportProject);
 $("saveLocalBtn").addEventListener("click", persistLocal);
+$("placeAtCenterBtn").addEventListener("click", () => {
+  if (activeTool === "select") {
+    toast("CHOOSE A BUILD TOOL FIRST");
+    return;
+  }
+  placeAt(controls.target);
+});
 $("focusSceneBtn").addEventListener("click", focusScene);
 $("resetCameraBtn").addEventListener("click", focusScene);
 $("gridToggle").addEventListener("change", (event) => { grid.visible = event.target.checked; });
