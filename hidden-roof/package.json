@@ -1,0 +1,9 @@
+{
+  "name": "hidden-roof-workshop",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js"
+  }
+}
